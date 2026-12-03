@@ -1,0 +1,23 @@
+# Turns each pushed v* tag into a GitHub Release with the APK attached,
+# which Obtainium on the phone picks up as an update.
+name: Publish APK release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" apk/*.apk \
+            --title "AI-OS $TAG" --notes-file apk/NOTES.md --latest
