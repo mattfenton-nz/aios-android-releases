@@ -1,1 +1,1 @@
-Built from mattfenton-nz/agent-daemon@363c0241e2de618815beb267628fe2c71b8ca648.
+Built from mattfenton-nz/agent-daemon@c40cf9f4155642bfbd4b140e5f84c8238bb0668e.
